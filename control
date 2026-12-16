@@ -1,0 +1,9 @@
+Package: com.example.racinggame
+Name: Racing Game
+Version: 1.0.0
+Architecture: iphoneos-arm
+Description: Simple top-down racing game with gears, speed and steering controls
+Maintainer: You
+Author: You
+Section: Games
+Depends: firmware (>= 6.0)
