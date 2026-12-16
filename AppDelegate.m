@@ -10,8 +10,11 @@
     self.view = [[GameView alloc] initWithFrame:CGRectMake(0, 0, w, h)];
 }
 
-- (BOOL)shouldAutorotate { return YES; }
+#if __IPHONE_OS_VERSION_MAX_ALLOWED >= 70000
+- (UIInterfaceOrientationMask)supportedInterfaceOrientations { return UIInterfaceOrientationMaskLandscape; }
+#else
 - (NSUInteger)supportedInterfaceOrientations { return UIInterfaceOrientationMaskLandscape; }
+#endif
 // iOS 5 and older
 - (BOOL)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)o { return UIInterfaceOrientationIsLandscape(o); }
 - (BOOL)prefersStatusBarHidden { return YES; }
