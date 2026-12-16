@@ -1,5 +1,5 @@
 name: Build RacingGame
-export TARGET = iphone:clang:latest:6.0
+
 on:
   push:
   workflow_dispatch:
@@ -12,6 +12,9 @@ jobs:
 
       - name: Install Theos
         uses: Randomblock1/theos-action@v1
+
+      - name: List SDKs
+        run: ls $THEOS/sdks
 
       - name: Build .deb
         run: make package FINALPACKAGE=1
