@@ -1,17 +1,7 @@
-# Racing Game (iOS 6, iPad, armv7)
+Game features
 
-Top-down racing game: gas/brake, 5 gears, left/right steering, car type and colour change.
-
-## Build on GitHub
-1. Create a new GitHub repo and upload everything in this folder (keep the `.github` folder).
-2. Open the **Actions** tab, wait for "Build RacingGame" to finish (or click *Run workflow*).
-3. Open the finished run and download the **RacingGame-build** artifact: it holds the `.deb` and `.ipa`.
-
-## Install (jailbroken iOS 6 iPad)
-- `.deb`: copy to the device and install with dpkg/iFile/Cydia (installs to /Applications), then respring.
-- `.ipa`: unsigned. Install with a tool that fakesigns/AppSync (needs a jailbreak with AppSync).
-
-## Controls
-- Left/right arrows: steer. GAS / BRAKE: speed.
-- GEAR up/down: each gear has a top speed; shift up to go faster, down for engine braking.
-- COLOR / CAR: change paint colour and car (Sedan, Sports, Truck).
+Speed: GAS and BRAKE buttons, with a speedometer and an RPM bar.
+Gears: 5 gears with GEAR ▲/▼ buttons. Each gear has a top speed, so you shift up to go faster and down for engine braking.
+Steering: ◀ and ▶ buttons turn the car, and an on-screen wheel rotates as you steer. The car can't turn while stopped.
+Car and colour: the CAR button switches between Sedan, Sports and Truck, and COLOR cycles through 8 paint colours.
+Road: a scrolling road with lane dashes and trees. Driving onto the grass slows you down.
