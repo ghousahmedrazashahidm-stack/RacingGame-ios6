@@ -4,9 +4,17 @@ on:
   push:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: racinggame-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
 
@@ -14,21 +22,41 @@ jobs:
         uses: Randomblock1/theos-action@v1
 
       - name: List SDKs
-        run: ls $THEOS/sdks
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          sdks=("$THEOS"/sdks/*.sdk)
+          if (( ${#sdks[@]} == 0 )); then
+            echo "No iOS SDKs were installed"
+            exit 1
+          fi
+          printf 'Found iOS SDKs:\n'
+          printf '  %s\n' "${sdks[@]##*/}"
 
       - name: Build .deb
-        run: make package FINALPACKAGE=1
+        shell: bash
+        run: |
+          set -euo pipefail
+          make clean
+          make package FINALPACKAGE=1
 
       - name: Make .ipa from the app
+        shell: bash
         run: |
-          set -e
-          rm -rf ipa_tmp && mkdir -p ipa_tmp/Payload
-          APP=$(find .theos/_ -type d -name "RacingGame.app" | head -n 1)
+          set -euo pipefail
+          rm -rf ipa_tmp
+          mkdir -p ipa_tmp/Payload packages
+          APP=$(find .theos -type d -name "RacingGame.app" -print -quit)
+          if [[ -z "$APP" ]]; then
+            echo "RacingGame.app was not produced"
+            find .theos -maxdepth 4 -type f -o -type d | sort
+            exit 1
+          fi
           echo "App bundle: $APP"
           cp -R "$APP" ipa_tmp/Payload/
-          mkdir -p packages
           (cd ipa_tmp && zip -qr ../packages/RacingGame.ipa Payload)
-          ls -la packages
+          test -s packages/RacingGame.ipa
 
       - name: Upload .deb and .ipa
         uses: actions/upload-artifact@v4
@@ -37,3 +65,4 @@ jobs:
           path: |
             packages/*.deb
             packages/*.ipa
+          if-no-files-found: error
